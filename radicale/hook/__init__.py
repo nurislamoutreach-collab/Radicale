@@ -23,7 +23,7 @@ from typing import Sequence
 from radicale import pathutils, utils
 from radicale.log import logger
 
-INTERNAL_TYPES: Sequence[str] = ("none", "rabbitmq", "email")
+INTERNAL_TYPES: Sequence[str] = ("none",)
 
 
 def load(configuration):

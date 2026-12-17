@@ -42,30 +42,11 @@ from urllib.parse import unquote
 from radicale import config, types, utils
 from radicale.log import logger
 
-INTERNAL_TYPES: Sequence[str] = ("none", "remote_user", "http_x_remote_user",
-                                 "http_remote_user",
-                                 "denyall",
-                                 "htpasswd",
-                                 "ldap",
-                                 "imap",
-                                 "oauth2",
-                                 "pam",
-                                 "dovecot")
+INTERNAL_TYPES: Sequence[str] = ("none", "denyall", "htpasswd")
 
-CACHE_LOGIN_TYPES: Sequence[str] = (
-                                    "dovecot",
-                                    "ldap",
-                                    "htpasswd",
-                                    "imap",
-                                    "oauth2",
-                                    "pam",
-                                   )
+CACHE_LOGIN_TYPES: Sequence[str] = ("htpasswd",)
 
-INSECURE_IF_NO_LOOPBACK_TYPES: Sequence[str] = (
-                                    "remote_user",
-                                    "http_remote_user",
-                                    "http_x_remote_user",
-                                   )
+INSECURE_IF_NO_LOOPBACK_TYPES: Sequence[str] = ()
 
 AUTH_SOCKET_FAMILY: Sequence[str] = ("AF_UNIX", "AF_INET", "AF_INET6")
 

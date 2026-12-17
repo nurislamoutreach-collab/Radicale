@@ -1,34 +1,28 @@
-# Radicale
+# Radicale — clean local CalDAV fork
 
-[![Test](https://github.com/Kozea/Radicale/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/Kozea/Radicale/actions/workflows/test.yml)
-[![Coverage Status](https://coveralls.io/repos/github/Kozea/Radicale/badge.svg?branch=master)](https://coveralls.io/github/Kozea/Radicale?branch=master)
+Форк [Kozea/Radicale](https://github.com/Kozea/Radicale) для локального календаря бота-напоминалки.
+Лицензия — GNU GPL v3, см. `COPYING.md`.
 
-Radicale is a small but powerful CalDAV (calendars, to-do lists) and CardDAV
-(contacts) server, that:
+## Что оставлено
 
-* Shares calendars and contact lists through CalDAV, CardDAV and HTTP.
-* Supports events, todos, journal entries and business cards.
-* Works out-of-the-box, no complicated setup or configuration required.
-* Can limit access by authentication.
-* Can secure connections with TLS.
-* Works with many CalDAV and CardDAV clients
-* Stores all data on the file system in a simple folder structure.
-* Can be extended with plugins.
-* Is GPLv3-licensed free software.
+- CalDAV-сервер (`radicale`), файловое хранилище `multifilesystem`;
+- авторизация `htpasswd` и отключённая `none` (только localhost);
+- права `owner_only`, `owner_write`, `authenticated`, `from_file`;
+- локальный веб-интерфейс управления коллекциями (без внешних ресурсов);
+- локальный `sharing` (отключён в рабочем конфиге).
 
-For the complete documentation, please visit
-[Radicale master Documentation](https://radicale.org/master.html).
+## Что удалено
 
-How the source tree is put together is in [docs/README.md](docs/README.md).
+- внешние бэкенды авторизации: LDAP, OAuth2, IMAP, Dovecot, PAM и доверие заголовкам прокси;
+- внешние хуки: SMTP/e-mail и RabbitMQ;
+- CI, Docker, документация, сайт, интеграционные тесты и тестовые фикстуры upstream.
 
-Don't want to run it yourself? [CoreHost](https://corehost.io/p/radicale?utm_source=github&utm_medium=readme) runs Radicale for you as a managed app, with automatic updates and nightly backups, in Australia, the US and Poland.
+В коде сервера нет телеметрии, рекламы и обращений к внешним сервисам.
 
-<a href="https://corehost.io/p/radicale?utm_source=github&utm_medium=readme"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.corehost.io/public/v1/apps/radicale/badge/price?theme=dark"><img alt="Radicale on CoreHost: from US$1.50/mo" src="https://api.corehost.io/public/v1/apps/radicale/badge/price?theme=light"></picture></a>
+## Запуск
 
-Additional hints can be found
-* [Radicale Wiki](https://github.com/Kozea/Radicale/wiki)
-* [Radicale Issues](https://github.com/Kozea/Radicale/issues)
-* [Radicale Discussions](https://github.com/Kozea/Radicale/discussions)
+```bash
+python -m radicale --config /path/to/radicale.conf
+```
 
-Before reporting an issue, please check
-* [Radicale Wiki / Reporting Issues](https://github.com/Kozea/Radicale/wiki/01-‐-Reporting-Issues)
+Рабочий конфиг и запуск находятся в основном проекте: `calendar/radicale.conf`, `calendar/server.py`.
