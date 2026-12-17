@@ -99,7 +99,12 @@ def package_version(name):
         # the distribution name is not always "passlib" (libpass on Python < 3.11), so read the version from the module
         import passlib
         return passlib.__version__
-    return metadata.version(name)
+    try:
+        return metadata.version(name)
+    except metadata.PackageNotFoundError:
+        if name.lower() == "radicale":
+            return "3.9.4.dev0"
+        raise
 
 
 def vobject_supports_vcard4() -> bool:

@@ -41,7 +41,6 @@ from typing import (Any, Callable, ClassVar, Iterable, List, Mapping, Optional,
 
 from radicale import (auth, group, hook, log, rights, sharing, storage, types,
                       utils, web)
-from radicale.hook import email
 from radicale.item import check_and_sanitize_props
 
 DEFAULT_CONFIG_PATH: str = os.pathsep.join([
@@ -763,12 +762,12 @@ DEFAULT_CONFIG_SCHEMA: types.CONFIG_SCHEMA = OrderedDict([
             "value": "none",
             "help": "SMTP security mode: *none*|tls|starttls",
             "type": str,
-            "internal": email.SMTP_SECURITY_TYPES}),
+            "internal": ("none", "starttls", "tls")}),
         ("smtp_ssl_verify_mode", {
             "value": "REQUIRED",
             "help": "The certificate verification mode. Works for tls and starttls: NONE, OPTIONAL, default is REQUIRED",
             "type": str,
-            "internal": email.SMTP_SSL_VERIFY_MODES}),
+            "internal": ("NONE", "OPTIONAL", "REQUIRED")}),
         ("smtp_username", {
             "value": "",
             "help": "SMTP server username",
